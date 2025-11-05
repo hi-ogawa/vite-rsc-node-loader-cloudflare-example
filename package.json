@@ -1,0 +1,39 @@
+{
+  "name": "react-router-rsc-nitro-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "react-router build",
+    "dev": "react-router dev",
+    "start": "node .output/server/index.mjs",
+    "types": "wrangler types",
+    "preview": "wrangler dev",
+    "release": "wrangler deploy"
+  },
+  "dependencies": {
+    "@hiogawa/node-loader-cloudflare": "https://pkg.pr.new/hi-ogawa/vite-plugins/@hiogawa/node-loader-cloudflare@612f613",
+    "@react-router/serve": "7.9.5",
+    "@remix-run/node-fetch-server": "0.12.0",
+    "react": "canary",
+    "react-dom": "canary",
+    "react-router": "7.9.5",
+    "react-server-dom-webpack": "canary"
+  },
+  "devDependencies": {
+    "@hiogawa/vite-plugin-nitro": "^0.0.3",
+    "@react-router/dev": "7.9.5",
+    "@react-router/fs-routes": "7.9.5",
+    "@tailwindcss/vite": "4.1.16",
+    "@types/node": "24.10.0",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "@vitejs/plugin-rsc": "0.5.1",
+    "tailwindcss": "4.1.16",
+    "typescript": "5.9.3",
+    "vite": "7.1.12",
+    "vite-plugin-devtools-json": "1.0.0",
+    "vite-tsconfig-paths": "5.1.4",
+    "wrangler": "^4.45.4"
+  },
+  "packageManager": "pnpm@10.17.1+sha512.17c560fca4867ae9473a3899ad84a88334914f379be46d455cbf92e5cf4b39d34985d452d2583baf19967fa76cb5c17bc9e245529d0b98745721aa7200ecaf7a"
+}

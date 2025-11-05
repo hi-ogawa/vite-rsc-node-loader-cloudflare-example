@@ -1,0 +1,18 @@
+{
+  "$schema": "https://www.unpkg.com/wrangler@4.45.4/config-schema.json",
+  "name": "react-router-rsc-node-loader",
+  "main": "build/server/cloudflare.js",
+  "assets": {
+    "directory": "build/client"
+  },
+  "workers_dev": true,
+  "compatibility_date": "2025-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "xxxx",
+      "preview_id": "xxxx"
+    }
+  ]
+}
