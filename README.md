@@ -2,7 +2,7 @@
 
 https://react-router-rsc-node-loader.hiro18181.workers.dev
 
-React Router RSC framework mode example with `cloudflare:workers` import using `@hiogawa/node-loader-cloudflare`.
+React Router RSC framework mode example with Cloudflare Bindings from `import { env } from "cloudflare:workers"` using [`@hiogawa/node-loader-cloudflare`](https://github.com/hi-ogawa/vite-plugins/tree/main/packages/node-loader-cloudflare).
 
 ## Config
 
