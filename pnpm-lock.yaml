@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@hiogawa/node-loader-cloudflare':
-        specifier: https://pkg.pr.new/hi-ogawa/vite-plugins/@hiogawa/node-loader-cloudflare@612f613
-        version: https://pkg.pr.new/hi-ogawa/vite-plugins/@hiogawa/node-loader-cloudflare@612f613(wrangler@4.45.4)
+        specifier: 0.0.0
+        version: 0.0.0(wrangler@4.45.4)
       '@react-router/serve':
         specifier: 7.9.5
         version: 7.9.5(react-router@7.9.5(react-dom@19.3.0-canary-f646e8ff-20251104(react@19.3.0-canary-f646e8ff-20251104))(react@19.3.0-canary-f646e8ff-20251104))(typescript@5.9.3)
@@ -560,9 +560,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@hiogawa/node-loader-cloudflare@https://pkg.pr.new/hi-ogawa/vite-plugins/@hiogawa/node-loader-cloudflare@612f613':
-    resolution: {tarball: https://pkg.pr.new/hi-ogawa/vite-plugins/@hiogawa/node-loader-cloudflare@612f613}
-    version: 0.0.0
+  '@hiogawa/node-loader-cloudflare@0.0.0':
+    resolution: {integrity: sha512-+ROYx/es4NT1+Y+IO/pIPWGXCcMt4Jr536NNUkBXt1rD1LhdpuShDVzD5zSR7UNK6fM1VnN4O96iM6g5JY3O0Q==}
     peerDependencies:
       wrangler: '*'
 
@@ -3681,7 +3680,7 @@ snapshots:
   '@esbuild/win32-x64@0.25.4':
     optional: true
 
-  '@hiogawa/node-loader-cloudflare@https://pkg.pr.new/hi-ogawa/vite-plugins/@hiogawa/node-loader-cloudflare@612f613(wrangler@4.45.4)':
+  '@hiogawa/node-loader-cloudflare@0.0.0(wrangler@4.45.4)':
     dependencies:
       wrangler: 4.45.4
 

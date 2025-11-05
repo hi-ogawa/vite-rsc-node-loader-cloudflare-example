@@ -11,7 +11,7 @@
     "release": "wrangler deploy"
   },
   "dependencies": {
-    "@hiogawa/node-loader-cloudflare": "https://pkg.pr.new/hi-ogawa/vite-plugins/@hiogawa/node-loader-cloudflare@612f613",
+    "@hiogawa/node-loader-cloudflare": "0.0.0",
     "@react-router/serve": "7.9.5",
     "@remix-run/node-fetch-server": "0.12.0",
     "react": "canary",
