@@ -28,14 +28,10 @@ export async function ServerComponent() {
         <div className="grid md:grid-cols-2 gap-8">
           <ClientCounter />
           <ServerCounter
-            count={await Counter.get()}
-            increment={async () => {
+            value={await Counter.get()}
+            onChange={async (delta: number) => {
               "use server";
-              await Counter.change(1);
-            }}
-            deincrement={async () => {
-              "use server";
-              await Counter.change(-1);
+              await Counter.change(delta);
             }}
           />
         </div>

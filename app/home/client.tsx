@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useOptimistic, useTransition } from "react";
 
 export function ClientCounter() {
   const [count, setCount] = useState(0);
@@ -33,11 +33,22 @@ export function ClientCounter() {
 }
 
 export function ServerCounter(props: {
-  count: number;
-  increment: () => Promise<void>;
-  deincrement: () => Promise<void>;
+  value: number;
+  onChange: (delta: number) => Promise<void>;
 }) {
-  const count = props.count;
+  const [isPending, startTransition] = useTransition();
+  const [optimisticCount, setOptimisticCount] = useOptimistic(
+    props.value,
+    (count, change: number) => count + change,
+  );
+
+  function optimisticOnChange(delta: number) {
+    setOptimisticCount(delta);
+    startTransition(async () => {
+      await props.onChange(delta);
+    });
+  }
+
   return (
     <div className="bg-purple-50 rounded-lg p-6 shadow-lg">
       <h2 className="text-2xl font-bold mb-2 text-purple-900">
@@ -48,26 +59,22 @@ export function ServerCounter(props: {
       </p>
       <div className="bg-white rounded-lg p-6 mb-4 shadow-inner">
         <p className="text-center text-6xl font-bold text-purple-600">
-          {count}
+          {optimisticCount}
         </p>
       </div>
       <div className="flex gap-3">
-        <form action={props.deincrement} className="flex-1">
-          <button
-            type="submit"
-            className="w-full bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg cursor-pointer"
-          >
-            Decrement
-          </button>
-        </form>
-        <form action={props.increment} className="flex-1">
-          <button
-            type="submit"
-            className="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-4 rounded-lg transition-colors shadow-md hover:shadow-lg cursor-pointer"
-          >
-            Increment
-          </button>
-        </form>
+        <button
+          onClick={() => optimisticOnChange(-1)}
+          className={`flex-1 text-white font-bold py-3 px-4 rounded-lg transition-all shadow-md hover:shadow-lg cursor-pointer ${isPending ? "bg-purple-300" : "bg-purple-500 hover:bg-purple-600"}`}
+        >
+          Decrement
+        </button>
+        <button
+          onClick={() => optimisticOnChange(+1)}
+          className={`flex-1 text-white font-bold py-3 px-4 rounded-lg transition-all shadow-md hover:shadow-lg cursor-pointer ${isPending ? "bg-purple-400" : "bg-purple-600 hover:bg-purple-700"}`}
+        >
+          Increment
+        </button>
       </div>
     </div>
   );
