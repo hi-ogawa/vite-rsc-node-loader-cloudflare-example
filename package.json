@@ -7,7 +7,7 @@
     "dev": "react-router dev",
     "start": "node .output/server/index.mjs",
     "types": "wrangler types",
-    "preview": "wrangler dev",
+    "preview": "NODE_ENV=production wrangler dev",
     "release": "wrangler deploy"
   },
   "dependencies": {

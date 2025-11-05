@@ -21,14 +21,6 @@ export default defineConfig({
   optimizeDeps: {
     include: ["react-router", "react-router/dom"],
   },
-  environments: {
-    rsc: {
-      keepProcessEnv: false,
-    },
-    ssr: {
-      keepProcessEnv: false,
-    },
-  },
 });
 
 function buildCloudflareEntryPlugin(): Plugin {
